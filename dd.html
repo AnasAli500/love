@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Love Question & Cartoon Loop</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* Animation-ka wadnaha sabaynaya ee gadaasha */
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2) rotate(20deg); opacity: 0; }
+        }
+
+        @keyframes cardPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes videoFadeIn {
+            0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Animation-ka Cartoon-ka Madaxa Ruxaya (No Animation) */
+        @keyframes headShake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(244, 63, 94, 0.4);
+            font-size: 24px;
+            pointer-events: none;
+            animation: floatUp 6s linear infinite;
+        }
+
+        .animated-card {
+            animation: cardPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .video-container {
+            animation: videoFadeIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .grow-bounce {
+            animation: buttonBounce 0.4s ease-out;
+        }
+
+        .cartoon-shake {
+            animation: headShake 0.5s ease-in-out infinite;
+        }
+
+        @keyframes buttonBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-tr from-rose-100 via-pink-100 to-teal-50 h-screen flex items-center justify-center font-sans overflow-hidden relative">
+
+    <!-- Darfaha Wadnaha ka samaysan ee gadaal ka sabaynaya -->
+    <div id="hearts-container" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- Main Card -->
+    <div id="main-card" class="animated-card bg-white/80 backdrop-blur-md p-6 rounded-3xl shadow-2xl text-center max-w-sm w-full mx-4 border border-white/50 z-10 transition-all duration-500 max-h-[95vh] flex flex-col justify-center">
+        
+        <!-- Su'aasha ugu weyn (Tani isbadali mayso) -->
+        <h1 id="question" class="text-2xl font-extrabold text-gray-800 mb-4 tracking-wide drop-shadow-sm shrink-0">
+            Do you Love Me? ❤️
+        </h1>
+
+        <!-- Meesha badammada iyo qoraalka paragraph-ka ah -->
+        <div id="button-container" class="flex flex-col items-center justify-center gap-4 min-h-[140px] transition-all duration-300">
+            <div class="flex flex-wrap items-center justify-center gap-4 w-full">
+                <button id="yes-btn" class="bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-bold py-3 px-8 rounded-full shadow-lg shadow-emerald-200 transform active:scale-95 transition-all duration-300 cursor-pointer">
+                    Yes
+                </button>
+                <button id="no-btn" class="bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 text-white font-bold py-3 px-8 rounded-full shadow-lg shadow-rose-200 transform active:scale-95 transition-all duration-300 cursor-pointer">
+                    No
+                </button>
+            </div>
+            
+            <!-- Weelka Cartoon-ka (Marka hore waa qariis) -->
+            <div id="cartoon-box" class="hidden flex flex-col items-center mt-2">
+                <!-- Waxaa halkan la geliyay SVG cartoon fuzzy blue ah oo dhoofsan oo madaxa ruxaya -->
+                <svg class="w-24 h-24 cartoon-shake" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/2000/svg">
+                    <!-- Timo dhoofsan / Spikes -->
+                    <path d="M60 40 L70 20 L85 35 L100 15 L115 35 L130 20 L140 40" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M30 80 L10 85 L25 100 L5 115 L25 130 L10 145 L35 150" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M170 80 L190 85 L175 100 L195 115 L175 130 L190 145 L165 150" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+                    <!-- Jirka dhexda / Main Body -->
+                    <circle cx="100" cy="110" r="65" fill="#bae6fd" stroke="#38bdf8" stroke-width="8"/>
+                    <!-- Indhaha dhoofsan / Sad Eyes -->
+                    <ellipse cx="75" cy="100" rx="12" ry="16" fill="white" stroke="#334155" stroke-width="4"/>
+                    <circle cx="75" cy="104" r="5" fill="#334155"/>
+                    <ellipse cx="125" cy="100" rx="12" ry="16" fill="white" stroke="#334155" stroke-width="4"/>
+                    <circle cx="125" cy="104" r="5" fill="#334155"/>
+                    <!-- Sunniyaha dhibaysan / Worried Brows -->
+                    <path d="M60 80 Q75 75 85 85" stroke="#334155" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    <path d="M140 80 Q125 75 115 85" stroke="#334155" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    <!-- Afka dhoofsan / Upset Mouth -->
+                    <path d="M85 140 Q100 125 115 140" stroke="#334155" stroke-width="5" stroke-linecap="round" fill="none"/>
+                    <!-- Lugaha / Legs -->
+                    <path d="M80 175 L80 190 M120 175 L120 190" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+                <span class="text-xs text-rose-500 font-bold mt-1 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-100">"No! No! No!"</span>
+            </div>
+        </div>
+
+        <!-- Muuqaalka Vertical-ka ah (Wuxuu soo bixi doonaa marka YES la gujiyo) -->
+        <div id="video-target" class="hidden video-container mt-2 w-full mx-auto overflow-hidden rounded-2xl shadow-2xl border border-gray-100 bg-black aspect-[9/16] max-h-[55vh]">
+            <video id="love-video" class="w-full h-full object-cover" controls loop playsinline>
+                <source src="./WhatsApp Video 2026-06-03 at 03.44.42.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        const questionEl = document.getElementById('question');
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const buttonContainer = document.getElementById('button-container');
+        const videoTarget = document.getElementById('video-target');
+        const loveVideo = document.getElementById('love-video');
+        const heartsContainer = document.getElementById('hearts-container');
+        const cartoonBox = document.getElementById('cartoon-box');
+
+        let paddingX = 32; 
+        let paddingY = 12; 
+        let fontSize = 16; 
+        
+        const noQuestions = [
+            "Really? Is it No? 🥺",
+            "Are you absolutely sure? 💔",
+            "Can you think about it again? 🌹",
+            "Why are you breaking my heart? 😭",
+            "Is that your final answer? 😤",
+            "Please click YES now! 😉",
+            "I will not accept a No! 🛑",
+            "I can do this all day! 🔄"
+        ];
+        
+        let textIndex = 0;
+        let isParagraph = false;
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = ['❤️', '💖', '💗', '🌸'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's'; 
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px'; 
+            heartsContainer.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 7000);
+        }
+
+        setInterval(createHeart, 800);
+
+        // Markii YES la gujiyo
+        yesBtn.addEventListener('click', () => {
+            questionEl.innerHTML = "<span class='text-3xl block mb-1 animate-bounce'>I knew it! 🥰</span><span class='text-lg font-medium text-emerald-600'>Enjoy this for you! ✨</span>";
+            buttonContainer.remove();
+            
+            videoTarget.classList.remove('hidden');
+            loveVideo.play().catch(error => {
+                console.log("Autoplay blocked.");
+            });
+            
+            for(let i = 0; i < 35; i++) {
+                setTimeout(createHeart, i * 80);
+            }
+        });
+
+        // Markii No la gujiyo
+        function handleNoAction() {
+            if (!isParagraph) {
+                const pText = document.createElement('p');
+                pText.id = 'no-btn'; 
+                pText.className = 'text-rose-600 font-semibold text-base cursor-pointer select-none border border-rose-200 bg-rose-50 px-4 py-2 rounded-xl transition-all duration-200 hover:bg-rose-100 text-center';
+                pText.innerText = noQuestions[textIndex];
+                
+                noBtn.replaceWith(pText);
+                isParagraph = true;
+                textIndex++;
+
+                // Soo bandhig Cartoon-ka madaxa ruxaya
+                cartoonBox.classList.remove('hidden');
+
+                pText.addEventListener('click', handleNoAction);
+            } else {
+                const currentNoElement = document.getElementById('no-btn');
+                currentNoElement.innerText = noQuestions[textIndex];
+                textIndex = (textIndex + 1) % noQuestions.length;
+            }
+
+            // Badanka YES weynee (width ++)
+            paddingX += 16;
+            paddingY += 6;
+            fontSize += 4;
+
+            yesBtn.style.paddingLeft = `${paddingX}px`;
+            yesBtn.style.paddingRight = `${paddingX}px`;
+            yesBtn.style.paddingTop = `${paddingY}px`;
+            yesBtn.style.paddingBottom = `${paddingY}px`;
+            yesBtn.style.fontSize = `${fontSize}px`;
+            
+            yesBtn.classList.add('grow-bounce');
+            setTimeout(() => { yesBtn.classList.remove('grow-bounce'); }, 400);
+        }
+
+        noBtn.addEventListener('click', handleNoAction);
+    </script>
+</body>
+</html>
