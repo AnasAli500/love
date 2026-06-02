@@ -73,7 +73,7 @@
 
         .beating-heart {
             animation: heartBeat 0.8s ease-in-out infinite;
-            transform-origin: 140px 130px; /* Ka dhig wadnaha mid meeshiisa ka garaaca */
+            transform-origin: 140px 130px;
         }
 
         @keyframes buttonBounce {
@@ -141,7 +141,9 @@
                 <circle cx="8" cy="135" r="8" fill="#ef4444"/>
                 <circle cx="22" cy="135" r="8" fill="#ef4444"/>
                 <circle cx="15" cy="140" r="8" fill="#ef4444"/>
-                <circle cx="15" cy="135" r="5" fill="#face15"/> <path d="M155 130 Q170 140 160 150" stroke="#f43f5e" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="15" cy="135" r="5" fill="#face15"/>
+                
+                <path d="M155 130 Q170 140 160 150" stroke="#f43f5e" stroke-width="8" stroke-linecap="round"/>
                 <g class="beating-heart">
                     <path d="M140 120 C135 110, 120 110, 120 125 C120 140, 140 155, 140 155 C140 155, 160 140, 160 125 C160 110, 145 110, 140 120 Z" fill="#e11d48"/>
                 </g>
@@ -194,16 +196,10 @@
 
         // MARKII YES LA GUJIYO
         yesBtn.addEventListener('click', () => {
-            // Beddel su'aasha kore
             questionEl.innerHTML = "<span class='text-3xl block mb-1 animate-bounce'>YEYYY! 🥰</span><span class='text-lg font-medium text-rose-600'>You made my day! ✨</span>";
-            
-            // Meesha ka saar badammadii dhamaantood
             buttonContainer.remove();
-            
-            // Soo bandhig Cartoon-ka Cusub ee Love-ka iyo Ubaxa wata
             loveTarget.classList.remove('hidden');
             
-            // Dhal wadnaha sabaya oo aad u badan hal mar (Celebration)
             for(let i = 0; i < 40; i++) {
                 setTimeout(createHeart, i * 60);
             }
@@ -221,9 +217,7 @@
                 isParagraph = true;
                 textIndex++;
 
-                // Soo bandhig Cartoon-ka diidmada ah (Fuzzy blue)
                 cartoonBox.classList.remove('hidden');
-
                 pText.addEventListener('click', handleNoAction);
             } else {
                 const currentNoElement = document.getElementById('no-btn');
@@ -231,7 +225,6 @@
                 textIndex = (textIndex + 1) % noQuestions.length;
             }
 
-            // Badanka YES weynee mar kasta
             paddingX += 16;
             paddingY += 6;
             fontSize += 4;
